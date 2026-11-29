@@ -74,6 +74,17 @@ async function runTests() {
     recordResult('5. Đồng bộ Bảng Xếp Hạng toàn hệ sinh thái & Single Sign-On (SSO)', false, e.message);
   }
 
+  // TEST 6: Kiểm tra modal cảnh báo đã gỡ 2 dòng danh sách theo yêu cầu
+  try {
+    const hasOldPregnancyBullet = html.includes('Một số huyệt <b>CẤM KỴ</b> với phụ nữ có thai (gây sảy thai).');
+    const hasOldDangerBullet = html.includes('Một số vùng huyệt nguy hiểm (gần phổi, động mạch) cần kỹ thuật cao.');
+    const hasMainDisclaimer = html.includes('Ứng dụng này chỉ mang tính chất <b>THAM KHẢO</b>');
+    const passed = !hasOldPregnancyBullet && !hasOldDangerBullet && hasMainDisclaimer;
+    recordResult('6. Kiểm tra nội dung modal cảnh báo', passed, passed ? 'Đã xóa 2 dòng danh sách thừa và giữ nguyên thông báo chính' : 'Vẫn còn dòng cảnh báo cũ trong modal');
+  } catch (e) {
+    recordResult('6. Kiểm tra nội dung modal cảnh báo', false, e.message);
+  }
+
   const passedCount = results.filter(r => r.passed).length;
   console.log('\n====================================================');
   console.log(`📊 KẾT QUẢ KIỂM THỬ: ${passedCount}/${results.length} bài test vượt qua`);
