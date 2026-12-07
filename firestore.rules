@@ -18,38 +18,46 @@ service cloud.firestore {
       );
     }
 
-    // 1. DANH SÁCH HUYỆT CÁ NHÂN (Acupoints)
+    // Dự án cũ bamhuyet-6c9e6 (bamhuyet/index.html đã chuyển sang dùng chung tuvung-88e8d)
+    // Giữ quy tắc chặt chẽ tối thiểu và giới hạn trường .keys().hasOnly() để chống lạm dụng
     match /acupoints/{docId} {
       allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
-      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if isAuthenticated() && resource.data.uid == request.auth.uid && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid);
+      allow create, update: if isAuthenticated()
+                            && request.resource.data.uid == request.auth.uid
+                            && (resource == null || resource.data.uid == request.auth.uid)
+                            && request.resource.data.keys().hasOnly(['uid', 'group', 'name', 'desc', 'image', 'treats', 'caution', 'srsLevel', 'nextReview', 'createdAt', 'updatedAt']);
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
     }
 
-    // 2. BỘ HUYỆT KẾT HỢP (Combos)
     match /combos/{docId} {
       allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
-      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if isAuthenticated() && resource.data.uid == request.auth.uid && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid);
+      allow create, update: if isAuthenticated()
+                            && request.resource.data.uid == request.auth.uid
+                            && (resource == null || resource.data.uid == request.auth.uid)
+                            && request.resource.data.keys().size() <= 15;
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
     }
 
-    // 3. ĐIỂM DANH HỌC TẬP (Attendance)
     match /attendance/{docId} {
       allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
-      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if isAuthenticated() && resource.data.uid == request.auth.uid && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid);
+      allow create, update: if isAuthenticated()
+                            && request.resource.data.uid == request.auth.uid
+                            && (resource == null || resource.data.uid == request.auth.uid)
+                            && request.resource.data.keys().hasOnly(['uid', 'date', 'timestamp']);
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
     }
 
-    // 4. HỒ SƠ & BẢNG XẾP HẠNG STREAK (Profiles)
     match /profiles/{uid} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isOwner(uid)
+                   && request.resource.data.keys().hasOnly(['uid', 'streak', 'name', 'displayName', 'photoURL', 'lastActive', 'title', 'updatedAt'])
                    && (!('streak' in request.resource.data) || (request.resource.data.streak is number && request.resource.data.streak >= 0 && request.resource.data.streak <= 5000))
                    && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 100))
                    && (!('displayName' in request.resource.data) || (request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100))
+                   && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 100))
                    && validPhotoUrl(request.resource.data);
     }
 
-    // Chặn toàn bộ các document/collection khác ngoài danh mục cho phép
     match /{document=**} {
       allow read, write: if false;
     }

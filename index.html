@@ -8,6 +8,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>💆 Laterano Acupressure - Tra Cứu Huyệt Đạo & Dưỡng Sinh</title>
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +19,7 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <script src="./laterano-pwa.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" integrity="sha384-HAH79XdRvHr6axVGh4xQWVCp14kcd32bNk4Xu0sHDHtFQ42n6BAM8ykvB47dGz6D" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
         :root, [data-theme="light"], html.light, body.light-theme {
             --primary: #7c3aed;
@@ -3125,8 +3126,14 @@ body {
         }
 
         function updateGroupSelect() {
-            const groups = [...new Set(acupoints.map(i => i.group))];
-            els.groupSuggestions.innerHTML = groups.map(g => `<option value="${g}">`).join('');
+            const groups = [...new Set(acupoints.map(i => i.group).filter(Boolean))];
+            els.groupSuggestions.replaceChildren(
+                ...groups.map(g => {
+                    const opt = document.createElement('option');
+                    opt.value = g;
+                    return opt;
+                })
+            );
             const currentVal = els.quizGroupSelect.value;
             els.quizGroupSelect.innerHTML = '<option value="all">Tất cả chiêu thức</option>';
             groups.forEach(g => {
