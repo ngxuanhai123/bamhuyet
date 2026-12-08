@@ -122,7 +122,7 @@
         .card {
             background: var(--surface); border-radius: var(--radius); padding: 20px;
             margin-bottom: 16px; box-shadow: var(--shadow); border: 2.5px solid var(--surface-border);
-            position: relative; overflow: hidden;
+            position: relative; overflow: hidden; overflow: clip;
         }
         
         input, select, textarea {
@@ -136,7 +136,7 @@
         #login-screen, #disclaimer-modal {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             display: none;
-            justify-content: center; align-items: center; z-index: 1000;
+            justify-content: center; align-items: center; z-index: 1500;
         }
         #login-screen { background: rgba(18, 22, 26, 0.72); backdrop-filter: blur(4px); }
         #disclaimer-modal { background: rgba(18, 22, 26, 0.72); backdrop-filter: blur(4px); z-index: 2100; display: flex; } /* Start visible */
@@ -178,7 +178,25 @@
         
         .avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #eee; }
 
-        .container { max-width: 800px; margin: 0 auto; width: 100%; padding: 16px; flex: 1; }
+        .container { max-width: 1560px; margin: 0 auto; width: 100%; padding: 20px 16px 32px; flex: 1; }
+        @media (min-width: 1024px) {
+            .container { padding: 24px 24px 48px; }
+        }
+        #tab-quiz > .card { max-width: 860px; margin-inline: auto; }
+        .bam-dash-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        @media (min-width: 1024px) {
+            .bam-dash-grid {
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                gap: 24px;
+                align-items: start;
+            }
+        }
+        .bam-add-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 720px) {
+            .bam-add-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bam-add-form-grid .full-span { grid-column: 1 / -1; }
+        }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 
         /* --- Tabs --- */
         .nav-pills { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch;}
@@ -217,7 +235,10 @@
         .accordion-header:hover { background: var(--color-canvas, #f8f6f1); }
         .accordion-header.active { background: var(--color-yellow, #ffc72e); color: #1e1e1e; font-weight: 800; }
         .accordion-content { display: none; padding: 10px; background: var(--surface); }
-        .accordion-content.open { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+        .accordion-content.open { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        @media (min-width: 1024px) {
+            .accordion-content.open { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+        }
 
         .lib-card { 
             border: 2px solid var(--surface-border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px;
@@ -255,7 +276,7 @@
         }
         @media(min-width: 600px) {
             #detailModal, #comboModal { align-items: center; }
-            .detail-sheet { border-radius: 24px; width: 90%; }
+            .detail-sheet { border-radius: 24px; width: 90%; max-width: min(760px, 92vw); }
         }
 
         .caution-box {
@@ -266,7 +287,13 @@
         .caution-box strong { display: block; margin-bottom: 2px; text-transform: uppercase; font-size: 0.8rem; }
 
         /* --- Combo (Prescription) UI --- */
-        .combo-list { display: grid; gap: 12px; }
+        .combo-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 720px) {
+            .combo-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        }
+        @media (min-width: 1200px) {
+            .combo-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
         .combo-card {
             background: var(--surface-2); border: 2px solid var(--surface-border); border-radius: 14px;
             padding: 16px; cursor: pointer; transition: all 0.15s;
@@ -354,7 +381,7 @@
         .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 0.9rem; margin-top: 10px;}
         .cal-day-header { font-weight: 800; color: var(--text-light); padding-bottom: 5px; font-size: 0.8rem; }
         .cal-day { 
-            aspect-ratio: 1; display: flex; align-items: center; justify-content: center; 
+            aspect-ratio: auto; min-height: 38px; padding: 6px 4px; display: flex; align-items: center; justify-content: center; 
             border-radius: 10px; background: var(--surface-2); color: var(--text-light); border: 1.5px solid var(--surface-border); font-weight: 700;
         }
         .cal-day.active { background: var(--color-green, #22c55e); color: #1e1e1e; font-weight: 900; }
@@ -365,7 +392,7 @@
         .heart-anim { color: #e91e63; display: inline-block; animation: heartBeat 1.5s infinite; }
         @keyframes heartBeat { 0% { transform: scale(1); } 14% { transform: scale(1.3); } 28% { transform: scale(1); } 42% { transform: scale(1.3); } 70% { transform: scale(1); } }
         
-        #toast { visibility: hidden; min-width: 200px; background-color: #1e1e1e; color: #ffc72e; border: 2px solid #ffc72e; text-align: center; border-radius: 50px; padding: 12px 24px; position: fixed; z-index: 3000; left: 50%; bottom: 80px; transform: translateX(-50%); opacity: 0; transition: 0.3s; box-shadow: 4px 4px 0 0 #000; font-size: 0.95rem; font-weight: 800; }
+        #toast { visibility: hidden; min-width: 200px; background-color: #1e1e1e; color: #ffc72e; border: 2px solid #ffc72e; text-align: center; border-radius: 50px; padding: 12px 24px; position: fixed; z-index: 100050; left: 50%; bottom: 80px; transform: translateX(-50%); opacity: 0; transition: 0.3s; box-shadow: 4px 4px 0 0 #000; font-size: 0.95rem; font-weight: 800; }
         #toast.show { visibility: visible; opacity: 1; bottom: 100px; }
         #loading { position: fixed; inset: 0; background: rgba(18, 22, 26, 0.72); backdrop-filter: blur(4px); z-index: 2500; justify-content: center; align-items: center; flex-direction: column; gap: 10px; display: none;}
         .spinner { width: 42px; height: 42px; border: 4px solid var(--surface-2); border-top: 4px solid var(--color-yellow, #ffc72e); border-radius: 50%; animation: spin 0.8s linear infinite; }
@@ -1657,48 +1684,54 @@ body {
             </div>
 
             <div id="tab-dashboard" class="view">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-                    <div class="card streak-hero-card" style="margin:0; text-align:center;">
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="stat-streak">0</div>
-                        <div style="font-size: 0.85rem; font-weight: 700;">Ngày Tu Luyện</div>
-                    </div>
-                    <div class="card" style="margin:0; text-align:center;">
-                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);" id="stat-mastered">0</div>
-                        <div style="font-size: 0.85rem; color: var(--text-light); font-weight: 700;">Chiêu Đã Thuộc</div>
-                    </div>
-                </div>
+                <div class="bam-dash-grid">
+                    <div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                            <div class="card streak-hero-card" style="margin:0; text-align:center;">
+                                <div style="font-size: 2.5rem; font-weight: 800;" id="stat-streak">0</div>
+                                <div style="font-size: 0.85rem; font-weight: 700;">Ngày Tu Luyện</div>
+                            </div>
+                            <div class="card" style="margin:0; text-align:center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);" id="stat-mastered">0</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light); font-weight: 700;">Chiêu Đã Thuộc</div>
+                            </div>
+                        </div>
 
-                <div class="card">
-                    <h3 style="margin-top:0; margin-bottom:15px; font-size: 1.1rem; text-align: center;">🏅 Bộ Sưu Tập Danh Hiệu</h3>
-                    <div class="badges-container">
-                        <div class="badge-item" id="badge-novice">🌱 Lang Băm Tập Sự</div>
-                        <div class="badge-item" id="badge-streak3">🔥 Hỏa Nhãn Kim Tinh (3 ngày)</div>
-                        <div class="badge-item" id="badge-master5">📖 Sách Y Chạy Bằng Cơm</div>
-                        <div class="badge-item" id="badge-streak7">📡 Bắt Mạch Online (7 ngày)</div>
-                        <div class="badge-item" id="badge-streak14">🏯 Thái Y Viện Trưởng (14 ngày)</div>
-                        <div class="badge-item" id="badge-streak30">🐉 Độc Cô Cầu Bại (30 ngày)</div>
-                        <div class="badge-item" id="badge-master20">✨ Hoa Đà Tái Thế (20 bài)</div>
-                        <div class="badge-item" id="badge-master50">🌩️ Thần Y Hạ Phàm (50 bài)</div>
-                    </div>
-                </div>
+                        <div class="card">
+                            <h3 style="margin-top:0; margin-bottom:15px; font-size: 1.1rem; text-align: center;">🏅 Bộ Sưu Tập Danh Hiệu</h3>
+                            <div class="badges-container">
+                                <div class="badge-item" id="badge-novice">🌱 Lang Băm Tập Sự</div>
+                                <div class="badge-item" id="badge-streak3">🔥 Hỏa Nhãn Kim Tinh (3 ngày)</div>
+                                <div class="badge-item" id="badge-master5">📖 Sách Y Chạy Bằng Cơm</div>
+                                <div class="badge-item" id="badge-streak7">📡 Bắt Mạch Online (7 ngày)</div>
+                                <div class="badge-item" id="badge-streak14">🏯 Thái Y Viện Trưởng (14 ngày)</div>
+                                <div class="badge-item" id="badge-streak30">🐉 Độc Cô Cầu Bại (30 ngày)</div>
+                                <div class="badge-item" id="badge-master20">✨ Hoa Đà Tái Thế (20 bài)</div>
+                                <div class="badge-item" id="badge-master50">🌩️ Thần Y Hạ Phàm (50 bài)</div>
+                            </div>
+                        </div>
 
-                <div class="card">
-                    <div class="cal-header">
-                        <h3 style="margin:0; font-size: 1.1rem; display:flex; align-items:center; gap:5px;">📅 Lịch Sử Tu Luyện</h3>
-                        <div>
-                            <button class="btn btn-xs btn-primary" id="viewWeek">Tuần</button>
-                            <button class="btn btn-xs btn-secondary" id="viewMonth">Tháng</button>
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="cal-header">
+                                <h3 style="margin:0; font-size: 1.1rem; display:flex; align-items:center; gap:5px;">📅 Lịch Sử Tu Luyện</h3>
+                                <div>
+                                    <button class="btn btn-xs btn-primary" id="viewWeek">Tuần</button>
+                                    <button class="btn btn-xs btn-secondary" id="viewMonth">Tháng</button>
+                                </div>
+                            </div>
+                            <div class="cal-grid" style="margin-bottom: 5px;">
+                                <div class="cal-day-header">CN</div><div class="cal-day-header">T2</div><div class="cal-day-header">T3</div><div class="cal-day-header">T4</div><div class="cal-day-header">T5</div><div class="cal-day-header">T6</div><div class="cal-day-header">T7</div>
+                            </div>
+                            <div id="calendarGrid" class="cal-grid"></div>
                         </div>
                     </div>
-                    <div class="cal-grid" style="margin-bottom: 5px;">
-                        <div class="cal-day-header">CN</div><div class="cal-day-header">T2</div><div class="cal-day-header">T3</div><div class="cal-day-header">T4</div><div class="cal-day-header">T5</div><div class="cal-day-header">T6</div><div class="cal-day-header">T7</div>
-                    </div>
-                    <div id="calendarGrid" class="cal-grid"></div>
-                </div>
 
-                <h3 style="margin: 20px 0 15px; font-size: 1.2rem; color: var(--primary-dark); text-align: center; font-weight: 800;">🏆 Thiên Hạ Đệ Nhất Bang</h3>
-                <div id="leaderboardList" class="lb-container">
-                    <div style="text-align:center; padding: 20px; color: #9ca3af;">Đang triệu hồi bảng xếp hạng...</div>
+                    <div class="card" style="margin-bottom:0;">
+                        <h3 style="margin: 0 0 15px; font-size: 1.2rem; color: var(--primary-dark); text-align: center; font-weight: 800;">🏆 Thiên Hạ Đệ Nhất Bang</h3>
+                        <div id="leaderboardList" class="lb-container">
+                            <div style="text-align:center; padding: 20px; color: #9ca3af;">Đang triệu hồi bảng xếp hạng...</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1710,11 +1743,13 @@ body {
                     </h3>
                     
                     <div id="addForm" style="display:none; margin-bottom:15px; padding:15px; background:var(--surface-2); border:2px solid var(--surface-border); border-radius:12px;">
-                        <input type="text" id="inpGroup" placeholder="Nhóm (VD: Phế Kinh)" list="groupSuggestions">
-                        <input type="text" id="inpName" placeholder="Tên Huyệt (VD: LU1 Trung Phủ)">
-                        <input type="text" id="inpTreats" placeholder="Chủ trị (VD: Ho, suyễn, đau ngực...)">
-                        <textarea id="inpDesc" rows="2" placeholder="Mô tả vị trí..."></textarea>
-                        <button class="btn btn-primary" id="btnAddData" style="width: 100%">Lưu</button>
+                        <div class="bam-add-form-grid">
+                            <input type="text" id="inpGroup" placeholder="Nhóm (VD: Phế Kinh)" list="groupSuggestions" style="margin-bottom:0;">
+                            <input type="text" id="inpName" placeholder="Tên Huyệt (VD: LU1 Trung Phủ)" style="margin-bottom:0;">
+                            <input type="text" id="inpTreats" class="full-span" placeholder="Chủ trị (VD: Ho, suyễn, đau ngực...)" style="margin-bottom:0;">
+                            <textarea id="inpDesc" class="full-span" rows="2" placeholder="Mô tả vị trí..." style="margin-bottom:0;"></textarea>
+                            <button class="btn btn-primary full-span" id="btnAddData" style="width: 100%">Lưu</button>
+                        </div>
                         <datalist id="groupSuggestions"></datalist>
                     </div>
 
